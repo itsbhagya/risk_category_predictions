@@ -169,6 +169,7 @@ with st.form("prediction_form"):
 
 # Prediction Result Section
 if submit_btn:
+    st.balloons()
     # Organize input array matching feature order:
     # ['attendance', 'study_hours', 'past_failures', 'assignments_completed_pct',
     #  'parental_education', 'family_income', 'extracurricular', 'internet_access',
@@ -196,11 +197,19 @@ if submit_btn:
 
     st.divider()
     st.subheader("🎉 Prediction Results")
+    if prediction == 0:
+        st.warning("⚠️ **Warning:** Student is in High-Risk category! Extra attention needed in attendance and study hours.")
+    elif prediction == 1:
+        st.info("ℹ️ **Notice:** Average performance. Encourage more assignment submissions.")
+    else:
+        st.success("🎉 **Great Job:** Excellent standing! Keep up the good work.")
 
     res_col1, res_col2 = st.columns([1, 2])
 
     with res_col1:
         st.metric(label="Predicted Class", value=f"Class {prediction}")
+        st.write(f"**Final Score Progress:** {final_score}%")
+        st.progress(int(final_score))
 
     with res_col2:
         if hasattr(model, "predict_proba"):
