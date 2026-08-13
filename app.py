@@ -43,7 +43,7 @@ st.markdown(
 
 # Load Model with caching
 @st.cache_resource
-def load_model(file_path="model.pkl"):
+def load_model(file_path="risk_category.pkl"):
     if not os.path.exists(file_path):
         st.error(
             f"⚠️ Model file `{file_path}` not found in the current directory."
