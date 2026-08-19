@@ -7,7 +7,7 @@ app = Flask(__name__)
 # =========================
 # Load Model
 # =========================
-with open("LogisticRegression.pkl", "wb") as file:
+with open("LogisticRegression.pkl", "rb") as file:
     model = pickle.load(file)
 
 
